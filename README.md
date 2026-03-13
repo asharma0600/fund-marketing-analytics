@@ -1,7 +1,7 @@
 # 📈 Fund Marketing Analytics Dashboard
 ### Apex Asset Management — Mutual Fund & ETF Performance Intelligence
 
-**Full-stack analytics pipeline:** Raw fund data → Python cleaning → SQL transformation → Power BI executive dashboard
+**Analytics pipeline:** Raw fund data → SQL transformation → Excel reporting → Power BI executive dashboard
 
 ---
 
@@ -9,7 +9,7 @@
 
 **Business Problem:** Apex Asset Management's marketing team manually updates fund fact sheets, quarterly reports, and performance materials across 10 funds every month — a time-consuming process prone to errors. Leadership needs an automated, reliable pipeline that tracks fund performance vs benchmarks, monitors investor flows, and generates marketing-ready outputs.
 
-**Solution:** Built an end-to-end analytics pipeline that processes raw monthly fund performance data, automates key calculations (YTD returns, rolling metrics, active return vs benchmark), and surfaces insights through an executive Power BI dashboard used by the marketing and product strategy teams.
+**Solution:** Built an end-to-end analytics pipeline that processes raw monthly fund performance data, automates key calculations (YTD returns, rolling metrics, active return vs benchmark), and surfaces insights through a professional Excel report and Power BI dashboard used by the marketing and product strategy teams.
 
 **Key Findings:**
 - ETFs consistently outperform their benchmarks at a higher rate (58%) vs Mutual Funds (51%)
@@ -35,25 +35,24 @@ This project builds the data infrastructure to solve all three.
 ## 3. Methodology
 
 ```
-Raw Monthly Fund Data (500 rows, 10 funds, Jan 2021 – Dec 2024)
-        │
-        ▼
-🐍 Python — EDA & Data Cleaning
-   • Removed 19 duplicate rows
-   • Fixed mixed date formats (MM/DD/YYYY → standardized)
-   • Standardized fund type casing inconsistencies
-   • Imputed missing net flows and Sharpe ratios
-   • Engineered 7 features: YTD return, rolling 3M/12M returns,
-     outperformance flags, AUM tiers, positive flow flags
+Raw Monthly Fund Data (481 rows, 10 funds, Jan 2021 – Dec 2024)
         │
         ▼
 🗄️ SQL — Transformation & Marketing Reports
    • 10 analytical queries covering fund scorecards,
      quarterly trends, flows analysis, and monthly KPI reports
    • Automated monthly marketing KPI report query
+   • Fund type comparison: Mutual Funds vs ETFs
         │
         ▼
-📊 Power BI — 3-Page Executive Dashboard
+📊 Excel — 4-Tab Professional Report (Fund_Marketing_Report.xlsx)
+   • Tab 1: Executive Dashboard — KPI cards + fund scorecard
+   • Tab 2: Monthly KPI Report — all periods with performance flags
+   • Tab 3: Fund Flows Analysis — investor behavior correlation
+   • Tab 4: Annual Summary — year-over-year pivot table
+        │
+        ▼
+📈 Power BI — 3-Page Executive Dashboard
    • Page 1: Fund Performance vs Benchmark
    • Page 2: Investor Flows & AUM Trends
    • Page 3: Monthly Marketing KPI Report
@@ -66,23 +65,25 @@ Raw Monthly Fund Data (500 rows, 10 funds, Jan 2021 – Dec 2024)
 
 ## 4. Skills Demonstrated
 
-**Data Cleaning & EDA (Python)**
-- Mixed date format standardization
-- Duplicate detection and removal
-- Feature engineering: YTD returns, rolling averages, performance flags
-- Time series visualization with Matplotlib
-
-**Data Transformation (SQL)**
+**Data Analysis (SQL)**
 - Fund scorecard generation
 - Period-over-period performance calculations
 - Flows correlation analysis
 - Automated monthly KPI report generation
+- Benchmark outperformance tracking
+
+**Excel Reporting**
+- 4-tab professional report with conditional formatting
+- Color-coded KPI cards and performance indicators
+- Fund flows analysis with business insight callouts
+- Year-over-year annual summary pivot table
 
 **Financial Domain Knowledge**
 - Active return vs benchmark calculation
 - Sharpe ratio interpretation
 - AUM and net flows analysis
 - Fund type comparison (Mutual Funds vs ETFs)
+- Expense ratio analysis
 
 **Data Visualization (Power BI)**
 - Time series AUM tracking
@@ -108,7 +109,7 @@ Raw Monthly Fund Data (500 rows, 10 funds, Jan 2021 – Dec 2024)
 
 **Short term:**
 - Connect pipeline to live data source (Bloomberg, Morningstar API)
-- Automate monthly report generation with scheduled Python script
+- Automate monthly report generation with scheduled SQL scripts
 - Add peer group benchmarking (vs competitor funds)
 
 **Long term:**
@@ -126,16 +127,10 @@ Raw Monthly Fund Data (500 rows, 10 funds, Jan 2021 – Dec 2024)
 
 ```
 fund-marketing-analytics/
-├── data/
-│   ├── generate_data.py          # Generates realistic fund dataset
-│   ├── raw_fund_data.csv         # Raw messy input (500 rows, 10 funds)
-│   └── clean_fund_data.csv       # Cleaned output ready for SQL/Power BI
-├── notebooks/
-│   └── 01_eda_cleaning.py        # Full EDA + cleaning pipeline
 ├── sql/
-│   └── fund_analysis.sql         # 10 SQL queries for marketing analytics
+│   └── fund_analysis.sql              # 10 SQL queries for marketing analytics
 ├── outputs/
-│   └── fund_analytics_charts.png # EDA visualizations
+│   └── Fund_Marketing_Report.xlsx     # 4-tab professional Excel report
 └── README.md
 ```
 
@@ -145,29 +140,28 @@ fund-marketing-analytics/
 
 | Tool | Purpose |
 |---|---|
-| Python (Pandas, NumPy, Matplotlib) | EDA, data cleaning, feature engineering |
 | SQL (SQLite compatible) | Fund scorecards & marketing report queries |
+| Excel | 4-tab professional marketing report |
 | Power BI Desktop | Executive dashboard & monthly KPI reporting |
 
 ---
 
 ## 9. How to Run
 
-```bash
-# 1. Generate raw fund dataset
-python data/generate_data.py
+```
+1. Open fund_analysis.sql in DB Browser for SQLite
+   → Run queries against your fund performance data
 
-# 2. Run EDA and cleaning pipeline
-python notebooks/01_eda_cleaning.py
+2. Open Fund_Marketing_Report.xlsx in Excel
+   → Review 4-tab report: Dashboard, Monthly KPI, Flows Analysis, Annual Summary
 
-# 3. Load clean_fund_data.csv into DB Browser for SQLite
-#    Run queries from sql/fund_analysis.sql
-
-# 4. Import clean_fund_data.csv into Power BI Desktop
-#    Build dashboard following the 3-page structure above
+3. Import data into Power BI Desktop
+   → Build 3-page dashboard following methodology above
 ```
 
 ---
 
 *Built by Alisha Sharma | MS Marketing Analytics, Illinois Institute of Technology*  
 *Relevant to: Asset Management, Financial Services, Marketing Operations, Fund Analytics*
+
+
